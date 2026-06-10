@@ -170,16 +170,9 @@
     .creature,.head,.arm,.mouth,.eyes,.cheek,.noodle-bridge,.brow,.steam-p{animation:none}
   }
 
-  /* ===== ВКЛАДКИ ===== */
-  .nav-links a{position:relative}
-  .nav-links a.active{opacity:1;color:var(--gold)}
-  .nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--gold);border-radius:2px}
-  .tab-panel{display:none}
-  .tab-panel.active{display:block;animation:fadeTab .45s cubic-bezier(.2,.7,.2,1)}
-  @keyframes fadeTab{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-
   /* ===== СЕКЦИИ ===== */
   section{padding:78px 0}
+  section[id]{scroll-margin-top:84px}
   .sec-head{text-align:center;max-width:640px;margin:0 auto 48px}
   .sec-head .kicker{color:var(--red);font-weight:800;letter-spacing:3px;text-transform:uppercase;font-size:13px}
   .sec-head h2{font-size:clamp(28px,4vw,42px);margin:8px 0 12px}
@@ -288,7 +281,7 @@
   <div class="nav">
     <a href="#top" class="logo"><span class="seal">福</span> Фо&nbsp;у&nbsp;По</a>
     <ul class="nav-links" id="navlinks">
-      <li><a href="#menu" data-nav="menu" class="active">Меню</a></li>
+      <li><a href="#menu">Меню</a></li>
       <li><a href="#atmosphere" data-nav="atmosphere">Атмосфера</a></li>
       <li><a href="#about" data-nav="about">О нас</a></li>
       <li><a href="#contacts" data-nav="contacts">Контакты</a></li>
@@ -486,7 +479,7 @@
 </section>
 
 <!-- ===== МЕНЮ ===== -->
-<section id="menu" class="tab-panel active" data-panel="menu">
+<section id="menu" data-panel="menu">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="kicker">Меню</span>
@@ -519,7 +512,7 @@
 </section>
 
 <!-- ===== АТМОСФЕРА / ЗАЛ ===== -->
-<section class="gallery tab-panel" id="atmosphere" data-panel="atmosphere">
+<section class="gallery" id="atmosphere" data-panel="atmosphere">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="kicker">Атмосфера</span>
@@ -538,7 +531,7 @@
 </section>
 
 <!-- ===== О НАС ===== -->
-<section class="about tab-panel" id="about" data-panel="about">
+<section class="about" id="about" data-panel="about">
   <div class="wrap about-grid">
     <div class="reveal">
       <h2>Маленький <span class="accent">Вьетнам</span> в Красногорске</h2>
@@ -560,7 +553,7 @@
 </section>
 
 <!-- ===== КОНТАКТЫ ===== -->
-<section class="contacts tab-panel" id="contacts" data-panel="contacts">
+<section class="contacts" id="contacts" data-panel="contacts">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="kicker">Контакты</span>
@@ -601,23 +594,6 @@
   const links=document.getElementById('navlinks');
   burger.addEventListener('click',()=>links.classList.toggle('open'));
   links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
-
-  // вкладки: меню / атмосфера / о нас / контакты — управляются меню в шапке
-  const panels=document.querySelectorAll('.tab-panel');
-  const navLinks=document.querySelectorAll('.nav-links a');
-  function showTab(name){
-    panels.forEach(p=>p.classList.toggle('active',p.dataset.panel===name));
-    navLinks.forEach(a=>a.classList.toggle('active',a.dataset.nav===name));
-    // запустить reveal-анимацию внутри открытой вкладки
-    document.querySelectorAll('.tab-panel.active .reveal').forEach(el=>el.classList.add('in'));
-    // прокрутить к началу контента под шапкой
-    const panel=document.querySelector('.tab-panel.active');
-    const y=panel.getBoundingClientRect().top+window.scrollY-72;
-    window.scrollTo({top:y,behavior:'smooth'});
-  }
-  document.querySelectorAll('[data-nav]').forEach(a=>a.addEventListener('click',e=>{
-    e.preventDefault();showTab(a.dataset.nav);
-  }));
 
   // появление при скролле
   const io=new IntersectionObserver((es)=>{
