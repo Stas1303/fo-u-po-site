@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Фо у По — вьетнамское кафе в Красногорске</title>
+<meta name="description" content="Фо у По — настоящий вьетнамский фо бо и азиатская кухня в Красногорске. Спасская улица, 1с2. +7 (993) 623-88-80">
+<style>
+  :root{
+    --red:#C8102E;        /* вьетнамский красный */
+    --red-dark:#8E0B20;
+    --gold:#E8B84B;       /* золото */
+    --gold-soft:#F4D58D;
+    --ink:#1A1411;        /* почти чёрный */
+    --cream:#FBF4E6;      /* тёплый кремовый фон */
+    --jade:#2E7D5B;       /* нефритовая зелень */
+    --paper:#FFFBF2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PT Sans","Segoe UI",system-ui,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:"PT Serif",Georgia,serif;font-weight:800;letter-spacing:.5px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .accent{color:var(--red)}
+
+  /* ===== орнаментальная полоса ===== */
+  .pattern-strip{
+    height:14px;
+    background:
+      repeating-linear-gradient(45deg,var(--gold) 0 10px,var(--red) 10px 20px);
+    opacity:.9;
+  }
+
+  /* ===== ШАПКА ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(26,20,17,.96);
+    backdrop-filter:blur(6px);
+    border-bottom:2px solid var(--gold);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1120px;margin:0 auto}
+  .logo{display:flex;align-items:center;gap:10px;color:var(--cream);font-family:"PT Serif",serif;font-weight:800;font-size:22px;text-decoration:none}
+  .logo .seal{
+    width:40px;height:40px;border-radius:50%;
+    background:var(--red);color:var(--gold);
+    display:grid;place-items:center;font-size:20px;
+    border:2px solid var(--gold);flex-shrink:0;
+  }
+  .nav-links{display:flex;gap:26px;list-style:none}
+  .nav-links a{color:var(--cream);text-decoration:none;font-size:15px;opacity:.85;transition:.2s;font-weight:700}
+  .nav-links a:hover{opacity:1;color:var(--gold)}
+  .nav-phone{color:var(--gold);font-weight:800;text-decoration:none;white-space:nowrap}
+  .burger{display:none;background:none;border:0;color:var(--gold);font-size:26px;cursor:pointer}
+
+  /* ===== ГЕРОЙ ===== */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(circle at 80% 20%,rgba(232,184,75,.18),transparent 45%),
+      linear-gradient(160deg,var(--ink) 0%,#2a1d16 55%,var(--red-dark) 130%);
+    color:var(--cream);
+    padding:72px 0 90px;
+    overflow:hidden;
+  }
+  /* фонарики */
+  .lantern{position:absolute;top:-10px;width:34px;height:46px;background:var(--red);border-radius:50% 50% 45% 45%;box-shadow:inset 0 -6px 10px rgba(0,0,0,.35),0 0 22px rgba(200,16,46,.55);animation:sway 4s ease-in-out infinite}
+  .lantern::before{content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:14px;height:8px;background:var(--gold);border-radius:3px}
+  .lantern::after{content:"";position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);width:4px;height:12px;background:var(--gold)}
+  .lantern.l1{left:8%;animation-delay:0s}
+  .lantern.l2{left:24%;top:18px;animation-delay:.8s}
+  .lantern.l3{right:10%;animation-delay:.4s}
+  .lantern.l4{right:26%;top:14px;animation-delay:1.1s}
+  @keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;position:relative;z-index:2}
+  .hero h1{font-size:clamp(38px,6vw,68px);line-height:1.05;margin-bottom:18px}
+  .hero h1 .vn{display:block;font-size:.42em;color:var(--gold);letter-spacing:6px;font-weight:400;margin-bottom:6px;text-transform:uppercase}
+  .hero p.lead{font-size:19px;max-width:460px;opacity:.92;margin-bottom:28px}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:40px;font-weight:800;text-decoration:none;font-size:16px;transition:.2s;border:2px solid transparent;cursor:pointer}
+  .btn-primary{background:var(--red);color:#fff}
+  .btn-primary:hover{background:#fff;color:var(--red);transform:translateY(-2px)}
+  .btn-ghost{border-color:var(--gold);color:var(--gold)}
+  .btn-ghost:hover{background:var(--gold);color:var(--ink)}
+  .stars{margin-top:22px;color:var(--gold);font-weight:700}
+  .stars b{color:#fff}
+
+  /* ===== ПАНДА ЕСТ ФО ===== */
+  .panda-stage{position:relative;display:grid;place-items:center;min-height:400px}
+  .bowl-scene{position:relative;width:410px;height:480px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+  svg.panda{width:100%;height:100%;overflow:visible}
+  /* единый тайминг сцены */
+  .creature,.head,.arm,.mouth,.eyes,.cheek,.noodle-bridge,.brow{
+    transform-box:view-box;animation-duration:4.2s;animation-iteration-count:infinite;
+  }
+  /* дыхание всего персонажа */
+  .creature{transform-origin:200px 380px;animation-name:breathe;animation-timing-function:ease-in-out}
+  @keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(3px) scale(1.008)}}
+
+  /* голова слегка покачивается */
+  .head{transform-origin:200px 240px;animation-name:dip;animation-timing-function:cubic-bezier(.45,0,.25,1)}
+  @keyframes dip{
+    0%,100%{transform:rotate(0deg) translateY(0)}
+    30%{transform:rotate(2deg) translateY(3px)}
+    54%{transform:rotate(-2deg) translateY(-2px)}
+    80%{transform:rotate(0deg) translateY(0)}
+  }
+
+  /* поднятая лапа с палочками: окунул → потянул лапшу вверх → опустил */
+  .arm{transform-origin:276px 252px;animation-name:eat;animation-timing-function:cubic-bezier(.45,0,.3,1)}
+  @keyframes eat{
+    0%,100%{transform:rotate(0deg)}
+    30%{transform:rotate(6deg)}      /* окунул в бульон */
+    54%{transform:rotate(-7deg)}     /* потянул лапшу вверх */
+    70%{transform:rotate(-7deg)}
+    86%{transform:rotate(0deg)}
+  }
+
+  /* жевание */
+  .mouth{transform-origin:200px 230px;animation-name:chew;animation-timing-function:ease-in-out}
+  @keyframes chew{
+    0%,46%{transform:scaleY(.8)}
+    54%{transform:scaleY(1.55)}   /* открыл — кусает */
+    63%{transform:scaleY(.65)}
+    72%{transform:scaleY(1.25)}
+    81%,100%{transform:scaleY(.8)}
+  }
+
+  /* щёчки набиваются */
+  .cheek{animation-name:puff;animation-timing-function:ease-in-out}
+  @keyframes puff{0%,46%{opacity:.3}62%{opacity:.85}100%{opacity:.3}}
+
+  /* моргание */
+  .eyes{transform-origin:200px 160px;animation-name:blink;animation-timing-function:steps(1,end)}
+  @keyframes blink{0%,42%,100%{transform:scaleY(1)}44%{transform:scaleY(.08)}46.5%{transform:scaleY(1)}}
+
+  /* бровки приподнимаются от удовольствия */
+  .brow{transform-origin:160px 130px;animation-name:browlift;animation-timing-function:ease-in-out}
+  @keyframes browlift{0%,46%{transform:translateY(0)}60%{transform:translateY(-3px)}100%{transform:translateY(0)}}
+
+  /* лапша тянется из миски ко рту в момент укуса */
+  .noodle-bridge{stroke-dasharray:175;stroke-dashoffset:175;animation-name:bridge;animation-timing-function:ease-out}
+  @keyframes bridge{
+    0%,30%{stroke-dashoffset:175;opacity:0}
+    40%{opacity:1}
+    52%{stroke-dashoffset:0;opacity:1}
+    66%{stroke-dashoffset:0;opacity:1}
+    72%{opacity:0}
+    100%{stroke-dashoffset:175;opacity:0}
+  }
+
+  /* кинематографичный пар */
+  .steam-p{transform-origin:center bottom;animation:rise 3.6s ease-in-out infinite;opacity:0;filter:blur(2.5px)}
+  .steam-p2{animation-delay:1.2s}
+  .steam-p3{animation-delay:2.4s}
+  @keyframes rise{
+    0%{opacity:0;transform:translateY(6px) scaleX(.7)}
+    25%{opacity:.55}
+    60%{opacity:.35}
+    100%{opacity:0;transform:translateY(-46px) translateX(6px) scaleX(1.5)}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    .creature,.head,.arm,.mouth,.eyes,.cheek,.noodle-bridge,.brow,.steam-p{animation:none}
+  }
+
+  /* ===== ВКЛАДКИ ===== */
+  .nav-links a{position:relative}
+  .nav-links a.active{opacity:1;color:var(--gold)}
+  .nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--gold);border-radius:2px}
+  .tab-panel{display:none}
+  .tab-panel.active{display:block;animation:fadeTab .45s cubic-bezier(.2,.7,.2,1)}
+  @keyframes fadeTab{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* ===== СЕКЦИИ ===== */
+  section{padding:78px 0}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 48px}
+  .sec-head .kicker{color:var(--red);font-weight:800;letter-spacing:3px;text-transform:uppercase;font-size:13px}
+  .sec-head h2{font-size:clamp(28px,4vw,42px);margin:8px 0 12px}
+  .sec-head p{opacity:.8;font-size:17px}
+
+  /* фишки */
+  .features{background:var(--paper)}
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .feat{background:var(--cream);border:1px solid #ecdcc0;border-radius:18px;padding:30px 26px;text-align:center;transition:.25s}
+  .feat:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(142,11,32,.12)}
+  .feat-ic{width:66px;height:66px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(145deg,#fff,#f1e6cf);border:1px solid #ecdcc0;color:var(--red);
+    box-shadow:inset 0 0 0 5px rgba(232,184,75,.18)}
+  .feat-ic svg{width:30px;height:30px}
+  .feat h3{font-size:20px;margin-bottom:8px}
+  .feat p{opacity:.78;font-size:15px}
+  .ic{width:19px;height:19px;flex-shrink:0}
+
+  /* меню */
+  .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .dish{display:flex;flex-direction:column;background:var(--paper);border-radius:18px;border:1px solid #efe1c6;overflow:hidden;transition:.22s}
+  .dish:hover{border-color:var(--gold);transform:translateY(-5px);box-shadow:0 16px 30px rgba(142,11,32,.14)}
+  .dish .dish-photo{width:100%;height:190px;object-fit:cover;display:block;background:#efe1c6}
+  .dish .body{padding:18px 20px 22px;flex:1;display:flex;flex-direction:column}
+  .dish .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+  .dish h3{font-size:18px;line-height:1.2}
+  .dish .price{color:var(--red);font-weight:800;font-size:18px;white-space:nowrap}
+  .dish p{opacity:.74;font-size:14px}
+  .menu-note{text-align:center;margin-top:30px;opacity:.7;font-size:14px;font-style:italic}
+
+  /* ===== АТМОСФЕРА / ГАЛЕРЕЯ ЗАЛА ===== */
+  .gallery{background:linear-gradient(165deg,#1f1611 0%,#2a1d16 55%,#3a1a18 130%);color:var(--cream);position:relative;overflow:hidden}
+  .gallery::before{content:"福";position:absolute;top:-30px;right:-10px;font-size:280px;font-family:"PT Serif",serif;color:rgba(232,184,75,.05);line-height:1;pointer-events:none}
+  .gallery .sec-head h2{color:var(--cream)}
+  .gallery .sec-head p{opacity:.78}
+  .gallery .sec-head .kicker{color:var(--gold)}
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:220px 220px;gap:14px}
+  .gal{position:relative;overflow:hidden;border-radius:16px;border:1px solid rgba(232,184,75,.25)}
+  .gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1);filter:saturate(1.05)}
+  .gal:hover img{transform:scale(1.07)}
+  .gal::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(26,20,17,.55),transparent 55%);pointer-events:none}
+  .gal .cap{position:absolute;left:16px;bottom:14px;z-index:2;font-family:"PT Serif",serif;font-weight:800;font-size:17px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+  .gal-wide{grid-column:span 2}
+  .gal-tall{grid-row:span 2}
+  @media(max-width:860px){
+    .gal-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:10px}
+    .gal{height:180px}
+    .gal-wide{grid-column:span 2}
+    .gal-tall{grid-row:span 1}
+  }
+
+  /* про нас — тёмная полоса */
+  .about{background:linear-gradient(160deg,var(--ink),#2a1d16);color:var(--cream);position:relative;overflow:hidden}
+  .about .wrap{position:relative;z-index:2}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+  .about h2{font-size:clamp(28px,4vw,40px);margin-bottom:18px}
+  .about h2 .accent{color:var(--gold)}
+  .about p{opacity:.86;font-size:17px;margin-bottom:16px}
+  .quote{border-left:3px solid var(--gold);padding:6px 18px;font-style:italic;opacity:.9;margin-top:22px}
+  .about-card{background:rgba(255,255,255,.04);border:1px solid rgba(232,184,75,.3);border-radius:20px;padding:34px;text-align:center}
+  .about-card .big{font-size:56px;color:var(--gold);font-family:"PT Serif",serif;font-weight:800;line-height:1}
+  .about-card .lbl{opacity:.8;margin-top:6px;letter-spacing:1px;text-transform:uppercase;font-size:13px}
+  .about-card hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:22px 0}
+
+  /* контакты */
+  .contacts{background:var(--paper)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .contact-card{background:var(--cream);border-radius:18px;padding:32px;border:1px solid #ecdcc0}
+  .contact-card h3{font-size:22px;margin-bottom:18px;color:var(--red)}
+  .info-line{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
+  .info-line .i{flex-shrink:0;color:var(--red);display:grid;place-items:center}
+  .info-line .i svg{width:22px;height:22px}
+  .info-line a{color:var(--ink);text-decoration:none;font-weight:700}
+  .info-line a:hover{color:var(--red)}
+  .info-line small{display:block;opacity:.6;font-weight:400}
+  .map-embed{border-radius:18px;overflow:hidden;border:1px solid #ecdcc0;min-height:300px}
+  .map-embed iframe{width:100%;height:100%;min-height:300px;border:0;display:block}
+
+  /* подвал */
+  footer{background:var(--ink);color:var(--cream);padding:40px 0 28px;text-align:center}
+  footer .logo{justify-content:center;margin-bottom:14px}
+  footer p{opacity:.6;font-size:14px;margin-top:8px}
+  footer .legal{opacity:.4;font-size:12px;margin-top:14px}
+
+  /* появление при скролле */
+  .reveal{opacity:0;transform:translateY(28px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:980px){.menu-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:860px){
+    .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+    .feat-grid{grid-template-columns:1fr}
+    .nav-links,.nav-phone{display:none}
+    .burger{display:block}
+    .nav-links.open{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--ink);padding:18px 24px;gap:16px;border-bottom:2px solid var(--gold)}
+    .panda-stage{order:-1}
+    .hero{padding:48px 0 64px}
+  }
+</style>
+</head>
+<body>
+
+<div class="pattern-strip"></div>
+
+<header>
+  <div class="nav">
+    <a href="#top" class="logo"><span class="seal">福</span> Фо&nbsp;у&nbsp;По</a>
+    <ul class="nav-links" id="navlinks">
+      <li><a href="#menu" data-nav="menu" class="active">Меню</a></li>
+      <li><a href="#atmosphere" data-nav="atmosphere">Атмосфера</a></li>
+      <li><a href="#about" data-nav="about">О нас</a></li>
+      <li><a href="#contacts" data-nav="contacts">Контакты</a></li>
+    </ul>
+    <a href="tel:+79936238880" class="nav-phone">+7 (993) 623-88-80</a>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+  </div>
+</header>
+
+<!-- ===== ГЕРОЙ ===== -->
+<section class="hero" id="top">
+  <span class="lantern l1"></span><span class="lantern l2"></span>
+  <span class="lantern l3"></span><span class="lantern l4"></span>
+  <div class="wrap hero-grid">
+    <div>
+      <h1><span class="vn">Phở · Việt Nam</span>Настоящий фо бо<br>из&nbsp;<span class="accent">Красногорска</span></h1>
+      <p class="lead">Ароматный бульон, что варится часами, рисовая лапша, нежная говядина и свежие травы. Вьетнам — в одной миске.</p>
+      <div class="cta-row">
+        <a href="#menu" data-nav="menu" class="btn btn-primary"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M12 11V6M9 11V8M15 11V8"/></svg> Смотреть меню</a>
+        <a href="tel:+79936238880" class="btn btn-ghost"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg> Забронировать стол</a>
+      </div>
+      <p class="stars">★★★★★ <b>5.0</b> на Яндекс.Картах · 66 отзывов</p>
+    </div>
+
+    <!-- Панда ест фо -->
+    <div class="panda-stage">
+      <div class="bowl-scene">
+        <svg class="panda" viewBox="0 0 400 470" aria-label="Панда ест фо бо">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#E8B84B" stop-opacity=".22"/>
+              <stop offset="100%" stop-color="#E8B84B" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="fur" cx="42%" cy="34%" r="72%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="72%" stop-color="#f3f0ec"/>
+              <stop offset="100%" stop-color="#d9d3cb"/>
+            </radialGradient>
+            <radialGradient id="belly" cx="50%" cy="32%" r="75%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#dcd6ce"/>
+            </radialGradient>
+            <linearGradient id="black" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2a2320"/>
+              <stop offset="100%" stop-color="#120d0b"/>
+            </linearGradient>
+            <radialGradient id="broth" cx="50%" cy="40%" r="65%">
+              <stop offset="0%" stop-color="#F2933E"/>
+              <stop offset="100%" stop-color="#BC3F18"/>
+            </radialGradient>
+            <linearGradient id="bowlG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#ece1cd"/>
+            </linearGradient>
+          </defs>
+
+          <!-- мягкое сияние + тень на полу -->
+          <ellipse cx="200" cy="230" rx="210" ry="200" fill="url(#glow)"/>
+          <ellipse cx="200" cy="448" rx="160" ry="22" fill="rgba(0,0,0,.28)"/>
+
+          <g class="creature">
+            <!-- ===== ЗАДНИЕ ЛАПЫ (расставлены, видны пятки) ===== -->
+            <g>
+              <path d="M150 356 Q88 356 76 406 Q70 446 122 446 Q164 444 164 398 Q164 362 150 356 Z" fill="url(#black)"/>
+              <ellipse cx="118" cy="410" rx="30" ry="23" fill="#8a827c"/>
+              <circle cx="99" cy="384" r="9" fill="#8a827c"/>
+              <circle cx="119" cy="378" r="9.5" fill="#8a827c"/>
+              <circle cx="140" cy="384" r="9" fill="#8a827c"/>
+            </g>
+            <g>
+              <path d="M250 356 Q312 356 324 406 Q330 446 278 446 Q236 444 236 398 Q236 362 250 356 Z" fill="url(#black)"/>
+              <ellipse cx="282" cy="410" rx="30" ry="23" fill="#8a827c"/>
+              <circle cx="301" cy="384" r="9" fill="#8a827c"/>
+              <circle cx="281" cy="378" r="9.5" fill="#8a827c"/>
+              <circle cx="260" cy="384" r="9" fill="#8a827c"/>
+            </g>
+
+            <!-- живот -->
+            <path d="M110 300 C110 214 152 190 200 190 C248 190 290 214 290 300 C290 362 250 386 200 386 C150 386 110 362 110 300 Z" fill="url(#belly)"/>
+
+            <!-- ===== ГОЛОВА ===== -->
+            <g class="head">
+              <!-- уши -->
+              <circle cx="128" cy="82" r="36" fill="url(#black)"/>
+              <circle cx="272" cy="82" r="36" fill="url(#black)"/>
+              <circle cx="128" cy="84" r="16" fill="#3a2f29"/>
+              <circle cx="272" cy="84" r="16" fill="#3a2f29"/>
+              <!-- череп -->
+              <circle cx="200" cy="160" r="100" fill="url(#fur)"/>
+              <ellipse cx="200" cy="216" rx="80" ry="32" fill="#000" opacity=".04"/>
+
+              <!-- глазные пятна -->
+              <ellipse cx="156" cy="158" rx="30" ry="40" fill="url(#black)" transform="rotate(-16 156 158)"/>
+              <ellipse cx="244" cy="158" rx="30" ry="40" fill="url(#black)" transform="rotate(16 244 158)"/>
+
+              <!-- глаза -->
+              <g class="eyes">
+                <circle cx="163" cy="160" r="17" fill="#fff"/>
+                <circle cx="237" cy="160" r="17" fill="#fff"/>
+                <circle cx="167" cy="163" r="10" fill="#140f0d"/>
+                <circle cx="233" cy="163" r="10" fill="#140f0d"/>
+                <circle cx="171" cy="158" r="3.4" fill="#fff"/>
+                <circle cx="237" cy="158" r="3.4" fill="#fff"/>
+              </g>
+
+              <!-- румянец -->
+              <ellipse class="cheek" cx="142" cy="196" rx="15" ry="10" fill="#F4A0B0"/>
+              <ellipse class="cheek" cx="258" cy="196" rx="15" ry="10" fill="#F4A0B0"/>
+
+              <!-- нос -->
+              <path d="M188 198 q12 -8 24 0 q3 11 -12 16 q-15 -5 -12 -16 Z" fill="#140f0d"/>
+              <!-- открытый довольный рот -->
+              <g class="mouth">
+                <path d="M170 216 Q200 209 230 216 Q224 255 200 257 Q176 255 170 216 Z" fill="#7d1224"/>
+                <path d="M178 218 Q200 212 222 218 Q219 229 200 230 Q181 229 178 218 Z" fill="#fff"/>
+                <ellipse cx="200" cy="245" rx="16" ry="9" fill="#E8718A"/>
+              </g>
+            </g>
+
+            <!-- ЛЕВАЯ ЛАПА (одна палочка в миске) -->
+            <g>
+              <path d="M134 252 Q106 300 152 332" fill="none" stroke="url(#black)" stroke-width="34" stroke-linecap="round"/>
+              <ellipse cx="158" cy="334" rx="22" ry="18" fill="url(#black)"/>
+              <line x1="160" y1="328" x2="208" y2="362" stroke="#8a4a20" stroke-width="6" stroke-linecap="round"/>
+            </g>
+
+            <!-- ===== МИСКА ФО (передний план) ===== -->
+            <g>
+              <!-- бульон -->
+              <ellipse cx="200" cy="348" rx="140" ry="35" fill="#cdb88f"/>
+              <ellipse cx="200" cy="346" rx="130" ry="29" fill="url(#broth)"/>
+              <!-- лапша горкой -->
+              <path d="M150 346 q50 -22 100 0" fill="none" stroke="#F4D58D" stroke-width="7" stroke-linecap="round"/>
+              <path d="M156 354 q44 -16 88 0" fill="none" stroke="#FBEBC0" stroke-width="5" stroke-linecap="round"/>
+              <!-- говядина -->
+              <ellipse cx="168" cy="342" rx="15" ry="8" fill="#9e3b2a" transform="rotate(-12 168 342)"/>
+              <ellipse cx="232" cy="344" rx="15" ry="8" fill="#8E3B22" transform="rotate(10 232 344)"/>
+              <!-- базилик -->
+              <path d="M148 334 q-10 -10 0 -20 q12 6 8 18 q-4 4 -8 2Z" fill="#2E7D5B"/>
+              <path d="M252 334 q10 -10 0 -20 q-12 6 -8 18 q4 4 8 2Z" fill="#3a9468"/>
+              <!-- лайм -->
+              <circle cx="254" cy="354" r="11" fill="#9ccb4f"/>
+              <circle cx="254" cy="354" r="7" fill="#d4ea9e"/>
+              <!-- чили и лук -->
+              <circle cx="150" cy="352" r="5" fill="#C8102E"/>
+              <circle cx="206" cy="358" r="4" fill="#C8102E"/>
+              <circle cx="186" cy="336" r="4" fill="#5fae3a"/>
+              <circle cx="220" cy="340" r="3.5" fill="#5fae3a"/>
+
+              <!-- корпус миски -->
+              <path d="M64 348 a136 80 0 0 0 272 0 Z" fill="url(#bowlG)"/>
+              <ellipse cx="200" cy="348" rx="140" ry="11" fill="#fff" opacity=".18"/>
+              <!-- ободок: синие полосы -->
+              <path d="M70 356 a130 30 0 0 0 260 0" fill="none" stroke="#2E5AA8" stroke-width="9"/>
+              <path d="M76 368 a124 40 0 0 0 248 0" fill="none" stroke="#9db8e0" stroke-width="3"/>
+              <!-- цветочный поясок -->
+              <g fill="#C8102E">
+                <g transform="translate(120,402)"><circle cx="0" cy="-7" r="4"/><circle cx="6.6" cy="-2.2" r="4"/><circle cx="4.1" cy="5.7" r="4"/><circle cx="-4.1" cy="5.7" r="4"/><circle cx="-6.6" cy="-2.2" r="4"/><circle cx="0" cy="0" r="2.6" fill="#E8B84B"/></g>
+                <g transform="translate(200,408)"><circle cx="0" cy="-7" r="4"/><circle cx="6.6" cy="-2.2" r="4"/><circle cx="4.1" cy="5.7" r="4"/><circle cx="-4.1" cy="5.7" r="4"/><circle cx="-6.6" cy="-2.2" r="4"/><circle cx="0" cy="0" r="2.6" fill="#E8B84B"/></g>
+                <g transform="translate(280,402)"><circle cx="0" cy="-7" r="4"/><circle cx="6.6" cy="-2.2" r="4"/><circle cx="4.1" cy="5.7" r="4"/><circle cx="-4.1" cy="5.7" r="4"/><circle cx="-6.6" cy="-2.2" r="4"/><circle cx="0" cy="0" r="2.6" fill="#E8B84B"/></g>
+              </g>
+              <g fill="#2E5AA8">
+                <g transform="translate(160,406)"><circle cx="0" cy="-6" r="3.4"/><circle cx="5.7" cy="-1.9" r="3.4"/><circle cx="3.5" cy="4.9" r="3.4"/><circle cx="-3.5" cy="4.9" r="3.4"/><circle cx="-5.7" cy="-1.9" r="3.4"/><circle cx="0" cy="0" r="2.2" fill="#E8B84B"/></g>
+                <g transform="translate(240,406)"><circle cx="0" cy="-6" r="3.4"/><circle cx="5.7" cy="-1.9" r="3.4"/><circle cx="3.5" cy="4.9" r="3.4"/><circle cx="-3.5" cy="4.9" r="3.4"/><circle cx="-5.7" cy="-1.9" r="3.4"/><circle cx="0" cy="0" r="2.2" fill="#E8B84B"/></g>
+              </g>
+              <!-- ножка миски -->
+              <path d="M150 432 q50 16 100 0 l-12 20 q-38 9 -76 0 Z" fill="#e2d2b2"/>
+              <ellipse cx="200" cy="432" rx="50" ry="10" fill="#d8c7a4"/>
+            </g>
+
+            <!-- пар над миской -->
+            <path class="steam-p" d="M168 322 q-14 -26 4 -48 q16 -18 2 -44" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".5"/>
+            <path class="steam-p steam-p2" d="M200 320 q16 -28 -2 -52 q-14 -18 4 -42" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+            <path class="steam-p steam-p3" d="M232 322 q-14 -24 4 -48 q14 -16 0 -40" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+
+            <!-- лапша тянется из миски к палочкам и в рот -->
+            <path d="M210 340 C222 304 248 290 250 258" fill="none" stroke="#FBEBC0" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+            <path d="M196 340 C204 306 236 290 246 258" fill="none" stroke="#F4D58D" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+            <path class="noodle-bridge" d="M204 338 C214 300 246 286 250 256 C252 244 224 238 206 245" fill="none" stroke="#F4D58D" stroke-width="4.5" stroke-linecap="round"/>
+
+            <!-- ПРАВАЯ ЛАПА поднята с палочками -->
+            <g class="arm">
+              <path d="M276 252 Q322 234 320 196" fill="none" stroke="url(#black)" stroke-width="34" stroke-linecap="round"/>
+              <ellipse cx="318" cy="190" rx="23" ry="19" fill="url(#black)"/>
+              <line x1="306" y1="198" x2="246" y2="252" stroke="#8a4a20" stroke-width="6.5" stroke-linecap="round"/>
+              <line x1="314" y1="203" x2="254" y2="257" stroke="#6f3a18" stroke-width="6.5" stroke-linecap="round"/>
+              <line x1="305" y1="199" x2="318" y2="189" stroke="#E8B84B" stroke-width="6.5" stroke-linecap="round"/>
+              <line x1="313" y1="204" x2="326" y2="194" stroke="#E8B84B" stroke-width="6.5" stroke-linecap="round"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== МЕНЮ ===== -->
+<section id="menu" class="tab-panel active" data-panel="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Меню</span>
+      <h2>Что попробовать</h2>
+      <p>Наши хиты — от классического фо бо до ароматного вока и хрустящих нэмов.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="dish reveal"><img class="dish-photo" src="images/fo-bo.jpg" alt="Фо-бо" loading="lazy"><div class="body"><div class="row"><h3>Фо-бо</h3><span class="price">780 ₽</span></div><p>Горячий суп с ароматным бульоном. В нём — нежная говядина, рисовая лапша и хрустящие ростки боб…</p></div></div>
+      <div class="dish reveal"><img class="dish-photo" src="images/tom-yam-s-moreproduktami.jpg" alt="Том-ям с морепродуктами" loading="lazy"><div class="body"><div class="row"><h3>Том-ям с морепродуктами</h3><span class="price">860 ₽</span></div><p>Наваристый, ароматный бульон на основе классического тайского рецепта с лемонграссом, каффир-ла…</p></div></div>
+      <div class="dish reveal"><img class="dish-photo" src="images/lapsha-risovaya-s-moreproduktami.jpg" alt="Лапша рисовая с морепродуктами" loading="lazy"><div class="body"><div class="row"><h3>Лапша рисовая с морепродуктами</h3><span class="price">840 ₽</span></div><p>Нежнейшие кальмары, креветки и мидии, обжаренные с хрустящими овощами в пикантном соусе терияки…</p></div></div>
+      <div class="dish reveal"><img class="dish-photo" src="images/lapsha-yaichnaya-s-govyadinoi.jpg" alt="Лапша яичная с говядиной" loading="lazy"><div class="body"><div class="row"><h3>Лапша яичная с говядиной</h3><span class="price">790 ₽</span></div><p>Пшеничная лапша вок с нежной говядиной, овощами, имбирём и чесноком.</p></div></div>
+      <div class="dish reveal"><img class="dish-photo" src="images/lapsha-yaichnaya-s-kuricei.jpg" alt="Лапша яичная с курицей" loading="lazy"><div class="body"><div class="row"><h3>Лапша яичная с курицей</h3><span class="price">750 ₽</span></div><p>Золотистая лапша и нежная курица, быстро обжаренные в воке с овощами, имбирём и чесноком</p></div></div>
+      <div class="dish reveal"><img class="dish-photo" src="images/ris-s-govyadinoi.jpg" alt="Рис с говядиной" loading="lazy"><div class="body"><div class="row"><h3>Рис с говядиной</h3><span class="price">790 ₽</span></div><p>Сочные кусочки говядины, обжаренные с луком, морковью и болгарским перцем, подаются на подушке…</p></div></div>
+      <div class="dish reveal"><img class="dish-photo" src="images/ris-s-krevetkami-pod-sousom-karri.jpg" alt="Рис с креветками под соусом карри" loading="lazy"><div class="body"><div class="row"><h3>Рис с креветками под соусом карри</h3><span class="price">790 ₽</span></div><p>Нежные креветки, обжаренные с имбирём и чесноком подаются на ароматном рисе под бархатным соусо…</p></div></div>
+      <div class="dish reveal"><img class="dish-photo" src="images/ris-s-kuricei-v-kislo-sladkom-souse.jpg" alt="Рис с курицей в кисло-сладком соусе" loading="lazy"><div class="body"><div class="row"><h3>Рис с курицей в кисло-сладком соусе</h3><span class="price">750 ₽</span></div><p>Нежное куриное филе, обжаренное с имбирём и чесноком, в ярком кисло-сладком соусе. Подаётся на…</p></div></div>
+      <div class="dish reveal"><img class="dish-photo" src="images/kurica-wok-s-keshyu.jpg" alt="Курица wok с кешью" loading="lazy"><div class="body"><div class="row"><h3>Курица wok с кешью</h3><span class="price">790 ₽</span></div><p>Нежное филе курицы, обжаренное с хрустящими орешками кешью, сладким перцем и ароматными грибами…</p></div></div>
+      <div class="dish reveal"><img class="dish-photo" src="images/spring-roll-s-krevetkami.jpg" alt="Спринг-ролл с креветками" loading="lazy"><div class="body"><div class="row"><h3>Спринг-ролл с креветками</h3><span class="price">750 ₽</span></div><p>Лёгкие и свежие рисовые роллы, в которых нежные креветки и тонкая стеклянная лапша фунчоза соче…</p></div></div>
+      <div class="dish reveal"><img class="dish-photo" src="images/vetnamskii-bao-sendvich-s-govyadinoi.jpg" alt="Вьетнамский бао-сэндвич с говядиной" loading="lazy"><div class="body"><div class="row"><h3>Вьетнамский бао-сэндвич с говядиной</h3><span class="price">490 ₽</span></div><p>Нежная, воздушная паровая булочка Бао с сочной и ароматной маринованной говядиной в азиатском с…</p></div></div>
+      <div class="dish reveal"><img class="dish-photo" src="images/krevetki-zharenye-po-vetnamski.jpg" alt="Креветки жареные по-вьетнамски" loading="lazy"><div class="body"><div class="row"><h3>Креветки жареные по-вьетнамски</h3><span class="price">790 ₽</span></div><p>Крупные сочные креветки, обжаренные до румяной корочки с ароматным чесноком и перцем, политые с…</p></div></div>
+      <div class="dish reveal"><img class="dish-photo" src="images/krevetki-vasabi.jpg" alt="Креветки Васаби" loading="lazy"><div class="body"><div class="row"><h3>Креветки Васаби</h3><span class="price">790 ₽</span></div><p>Крупные сочные креветки в лёгком кляре темпура и хрустящей японской панировке панко, обжаренные…</p></div></div>
+      <div class="dish reveal"><img class="dish-photo" src="images/krevetki-popkorn-s-avokado.jpg" alt="Креветки попкорн с авокадо" loading="lazy"><div class="body"><div class="row"><h3>Креветки попкорн с авокадо</h3><span class="price">790 ₽</span></div><p>Сочные креветки в нежнейшей, воздушной и хрустящей корочке из темпуры. Подаются с ломтиками спе…</p></div></div>
+      <div class="dish reveal"><img class="dish-photo" src="images/teplyi-salat-s-kuricei.jpg" alt="Тёплый салат с курицей" loading="lazy"><div class="body"><div class="row"><h3>Тёплый салат с курицей</h3><span class="price">750 ₽</span></div><p>Тёплое куриное филе на подушке из свежих овощей и зелени с фирменной азиатской заправкой.</p></div></div>
+      <div class="dish reveal"><img class="dish-photo" src="images/salat-chuka-s-kalmarom.jpg" alt="Салат «Чука» с кальмаром" loading="lazy"><div class="body"><div class="row"><h3>Салат «Чука» с кальмаром</h3><span class="price">750 ₽</span></div><p>Нежные полоски кальмара, знаменитая водоросль Чука, яблоко и огурец, сочная морковь и брокколи…</p></div></div>
+      <div class="dish reveal"><img class="dish-photo" src="images/salat-s-hrustyaschim-baklazhanom.jpg" alt="Салат с хрустящим баклажаном" loading="lazy"><div class="body"><div class="row"><h3>Салат с хрустящим баклажаном</h3><span class="price">750 ₽</span></div><p>Нежные кусочки баклажана в хрустящей корочке, политые пикантным соусом «Азия». Подаются со свеж…</p></div></div>
+      <div class="dish reveal"><img class="dish-photo" src="images/salat-krevetki-kanzuri.jpg" alt="Салат креветки канзури" loading="lazy"><div class="body"><div class="row"><h3>Салат креветки канзури</h3><span class="price">730 ₽</span></div><p>Нежные креветки, обжаренные до золотистой корочки, на подушке из свежего молодого шпината. Пода…</p></div></div>
+      <div class="dish reveal"><img class="dish-photo" src="images/salat-bitye-ogurcy.jpg" alt="Салат битые огурцы" loading="lazy"><div class="body"><div class="row"><h3>Салат битые огурцы</h3><span class="price">650 ₽</span></div><p>Свежие огурцы, приготовленные по особой технике, пропитываются ярким маринадом на основе соевог…</p></div></div>
+    </div>
+    <p class="menu-note">Полное меню — в зале. Бронь и заказ по телефону +7 (993) 623-88-80.</p>
+  </div>
+</section>
+
+<!-- ===== АТМОСФЕРА / ЗАЛ ===== -->
+<section class="gallery tab-panel" id="atmosphere" data-panel="atmosphere">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Атмосфера</span>
+      <h2>Тёплый свет, бамбук и красный шёлк</h2>
+      <p>Переступая порог, вы попадаете не в обычное кафе, а в уголок настоящего Вьетнама. Тёплый свет бумажных фонариков, стены из живого бамбука, красные кисточки на удачу и мягкие бархатные диваны, в которых хочется утонуть с миской горячего фо.</p>
+      <p>Здесь приятно зайти на быстрый обед, засидеться с друзьями за большим столом или отметить вечер в уютном уголке. Негромкая музыка, аромат бульона, что томится часами, и неспешный ритм — мы создаём место, куда хочется возвращаться.</p>
+    </div>
+    <div class="gal-grid">
+      <div class="gal gal-tall reveal"><img src="images/venue/hall-1.jpg" alt="Зал с красными бархатными диванами" loading="lazy"><span class="cap">Главный зал</span></div>
+      <div class="gal reveal"><img src="images/venue/bar.jpg" alt="Барная стойка" loading="lazy"><span class="cap">Барная стойка</span></div>
+      <div class="gal reveal"><img src="images/venue/hall-2.jpg" alt="Уютные диваны и фонарики" loading="lazy"><span class="cap">Уголок для компании</span></div>
+      <div class="gal gal-tall reveal"><img src="images/venue/decor.jpg" alt="Традиционный вьетнамский декор" loading="lazy"><span class="cap">Детали</span></div>
+      <div class="gal gal-wide reveal"><img src="images/venue/hall-3.jpg" alt="Общий вид зала" loading="lazy"><span class="cap">Где варится настоящий фо</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== О НАС ===== -->
+<section class="about tab-panel" id="about" data-panel="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <h2>Маленький <span class="accent">Вьетнам</span> в Красногорске</h2>
+      <p>«Фо у По» — это семейное кафе, где каждую миску фо собирают вручную и с заботой. Мы привезли рецепты прямо из Вьетнама и готовим их без упрощений.</p>
+      <p>Гостям нравится не только еда, но и атмосфера: мягкие подушки, тёплый свет и музыка, под которую хочется задержаться подольше.</p>
+      <div class="quote">«Очень вкусная еда, приготовленная с заботой» — из отзывов гостей</div>
+    </div>
+    <div class="about-card reveal">
+      <div class="big">5.0★</div>
+      <div class="lbl">рейтинг на Яндекс.Картах</div>
+      <hr>
+      <div class="big">66+</div>
+      <div class="lbl">довольных отзыва</div>
+      <hr>
+      <div class="big">8 ч</div>
+      <div class="lbl">варится наш бульон</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== КОНТАКТЫ ===== -->
+<section class="contacts tab-panel" id="contacts" data-panel="contacts">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Контакты</span>
+      <h2>Заходите в гости</h2>
+      <p>Мы ждём вас каждый день. Бронируйте стол или просто заглядывайте на ароматную миску фо.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <h3>Как нас найти</h3>
+        <div class="info-line"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><div><a href="https://yandex.ru/maps/?text=Красногорск%20Спасская%201с2" target="_blank" rel="noopener">Спасская ул., 1, стр. 2</a><small>Красногорск, Московская область</small></div></div>
+        <div class="info-line"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg></span><div><a href="tel:+79936238880">+7 (993) 623-88-80</a><small>звонок и бронь стола</small></div></div>
+        <div class="info-line"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><a href="#">Ежедневно 11:00 — 23:00</a><small>ждём вас каждый день</small></div></div>
+        <div class="cta-row" style="margin-top:22px">
+          <a href="tel:+79936238880" class="btn btn-primary"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg> Позвонить</a>
+          <a href="https://yandex.ru/maps/?text=Красногорск%20Спасская%201с2" target="_blank" rel="noopener" class="btn btn-ghost" style="border-color:var(--red);color:var(--red)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18 3 21V6l6-3 6 3 6-3v15l-6 3-6-3Z"/><path d="M9 3v15M15 6v15"/></svg> Маршрут</a>
+        </div>
+      </div>
+      <div class="map-embed reveal">
+        <iframe src="https://yandex.ru/map-widget/v1/?text=Красногорск%20Спасская%20улица%201%20строение%202&z=16" loading="lazy" title="Карта — Фо у По"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="#top" class="logo"><span class="seal">福</span> Фо&nbsp;у&nbsp;По</a>
+    <p>Вьетнамское кафе · Красногорск, Спасская ул., 1с2 · +7 (993) 623-88-80</p>
+    <p class="legal">ООО «Азия Фу» · ОГРН 1255000062019 · ИНН 5024254268</p>
+  </div>
+</footer>
+
+<div class="pattern-strip"></div>
+
+<script>
+  // бургер-меню
+  const burger=document.getElementById('burger');
+  const links=document.getElementById('navlinks');
+  burger.addEventListener('click',()=>links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+
+  // вкладки: меню / атмосфера / о нас / контакты — управляются меню в шапке
+  const panels=document.querySelectorAll('.tab-panel');
+  const navLinks=document.querySelectorAll('.nav-links a');
+  function showTab(name){
+    panels.forEach(p=>p.classList.toggle('active',p.dataset.panel===name));
+    navLinks.forEach(a=>a.classList.toggle('active',a.dataset.nav===name));
+    // запустить reveal-анимацию внутри открытой вкладки
+    document.querySelectorAll('.tab-panel.active .reveal').forEach(el=>el.classList.add('in'));
+    // прокрутить к началу контента под шапкой
+    const panel=document.querySelector('.tab-panel.active');
+    const y=panel.getBoundingClientRect().top+window.scrollY-72;
+    window.scrollTo({top:y,behavior:'smooth'});
+  }
+  document.querySelectorAll('[data-nav]').forEach(a=>a.addEventListener('click',e=>{
+    e.preventDefault();showTab(a.dataset.nav);
+  }));
+
+  // появление при скролле
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3*80)+'ms';io.observe(el);});
+</script>
+</body>
+</html>
